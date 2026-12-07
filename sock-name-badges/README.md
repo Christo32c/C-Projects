@@ -20,3 +20,25 @@ One STL per name in `stl/`. Each badge is a single solid piece measuring 78.7 ×
 Note: PLA is stiff once it has cooled and doesn't stretch with the sock. If a badge lifts, a dab of fabric glue under the backing will help. TPU filament flexes much better.
 
 Regenerate the badges with `python make_badges.py`. You'll need shapely, trimesh, manifold3d, matplotlib and scipy installed.
+
+---
+
+# Cut-out present version (single-colour printers)
+
+One STL per name in `stl_present_cutout/`, with a preview in `preview_present.png`. Each badge is 78.6 × 39.6 × 1.2 mm and one solid piece.
+
+- A gift box (box, lid and bow) with the name **cut through** it, so the sock colour shows through the letters. You get two colours from one filament.
+- Font: Emilys Candy (SIL Open Font License), with heart-shaped dots on the "i".
+- The centres of letters such as a, b, e, o and R are held in by small stencil bridges, so no pieces fall out.
+- The plate is at least 1.2 mm wide everywhere, including between letters, so it won't tear or melt shut.
+
+## Print
+- 0.2 mm layers, 100% infill, flat on the bed with no supports. Red, green or white PLA all work. Pick one that contrasts with the sock.
+- Peel the badge off the bed carefully, and remove any stringing from inside the letters.
+
+## Iron on
+- Put cardboard inside the sock, lay the badge flat and cover it with baking paper.
+- Iron on the cotton setting with no steam. Press straight down for 10–15 s without sliding the iron, then let it cool completely.
+- Ironing from the inside of the sock (turned inside out) keeps the letter edges sharpest.
+
+Regenerate with `python make_presents.py`.
