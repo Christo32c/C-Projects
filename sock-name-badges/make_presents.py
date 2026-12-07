@@ -21,7 +21,21 @@ from make_badges import NAMES, extrude, BOX_W, BOX_H
 HERE = Path(__file__).parent
 # Emilys Candy (SIL OFL): chunky, upright, open letter-centres, heart i-dots.
 FONT = str(HERE / "fonts" / "EmilysCandy-Regular.ttf")
-text_shape = partial(make_badges.text_shape, font=FONT)
+_font_shape = partial(make_badges.text_shape, font=FONT)
+
+
+def text_shape(ch):
+    """Glyph outline; the font's heart i-dot is swapped for a plain round dot."""
+    g = _font_shape(ch)
+    if ch == "i" and g.geom_type == "MultiPolygon":
+        parts = sorted(g.geoms, key=lambda p: p.bounds[1])
+        stem, heart = unary_union(parts[:-1]), parts[-1]
+        hx0, hy0, hx1, hy1 = heart.bounds
+        sx0, _, sx1, _ = stem.bounds
+        r = min(hx1 - hx0, hy1 - hy0) * 0.42
+        cx = (sx0 + sx1) / 2
+        g = unary_union([stem, Point(cx, hy0 + r).buffer(r, quad_segs=32)])
+    return g
 
 PLATE_T = 1.2        # single thickness plate (6 layers @0.2)
 LETTER_GAP = 1.3     # min plate material left between neighbouring letters (mm)

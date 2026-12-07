@@ -28,7 +28,7 @@ Regenerate the badges with `python make_badges.py`. You'll need shapely, trimesh
 One STL per name in `stl_present_cutout/`, with a preview in `preview_present.png`. Each badge is 78.6 × 39.6 × 1.2 mm and one solid piece.
 
 - A gift box (box, lid and bow) with the name **cut through** it, so the sock colour shows through the letters. You get two colours from one filament.
-- Font: Emilys Candy (SIL Open Font License), with heart-shaped dots on the "i".
+- Font: Emilys Candy (SIL Open Font License), with plain round dots on the "i".
 - The centres of letters such as a, b, e, o and R are held in by small stencil bridges, so no pieces fall out.
 - The plate is at least 1.2 mm wide everywhere, including between letters, so it won't tear or melt shut.
 
