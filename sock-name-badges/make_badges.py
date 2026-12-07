@@ -64,11 +64,17 @@ def holly_leaf(length=LEAF_L, width=LEAF_W, spikes=5):
 def text_shape(name, font=FONT):
     prop = FontProperties(fname=font)
     path = TextPath((0, 0), name, size=10, prop=prop)
-    shape = Polygon()
-    for poly in path.to_polygons():
-        if len(poly) >= 3:
-            shape = shape.symmetric_difference(Polygon(poly).buffer(0))  # even-odd fill
-    return shape
+    # Non-zero fill: outlines wound one way are ink, the other way are holes.
+    # (Script fonts overlap letters at the joins; even-odd would cut those out.)
+    rings = [Polygon(p) for p in path.to_polygons() if len(p) >= 3]
+    rings = [r for r in rings if r.is_valid or r.buffer(0).area > 0]
+    if not rings:
+        return Polygon()
+    signed = [Polygon(r.exterior).area * (1 if r.exterior.is_ccw else -1) for r in rings]
+    outer_sign = 1 if signed[max(range(len(rings)), key=lambda i: abs(signed[i]))] > 0 else -1
+    ink = unary_union([r.buffer(0) for r, a in zip(rings, signed) if a * outer_sign > 0])
+    holes = unary_union([r.buffer(0) for r, a in zip(rings, signed) if a * outer_sign < 0])
+    return ink.difference(holes)
 
 
 def fit_text(name, leaf):

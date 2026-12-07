@@ -50,3 +50,19 @@ Regenerate with `python make_presents.py`.
 Same cut-out gift box as the version above, with the name in joined-up **Lobster** script (SIL Open Font License). The STLs are in `stl_present_cursive/` (also zipped as `present-badges-cursive-stl.zip`), with a preview in `preview_cursive.png`. Each badge is 78.6 × 39.6 × 1.2 mm and one solid piece. Print and iron them the same way as the version above.
 
 Regenerate with `python make_cursive.py`.
+
+---
+
+# Cursive names only (no background)
+
+Just the name in Lobster script, one solid piece per name. The STLs are in `stl_names_only/` (also zipped as `names-only-cursive-stl.zip`), with a preview in `preview_names_only.png`.
+
+- Each name is scaled to fill up to 78 × 38 mm, inside the 80 × 40 mm limit. Long names are shorter in height, for example Chantalle at about 17 mm.
+- 1.6 mm thick, and no stroke is thinner than about 1.6 mm.
+- Pieces that would come loose are joined on: i-dots sit on their stem, hyphens extend into the letters on both sides, and capitals that don't join the next letter get a short stroke near the bottom.
+
+## Print and iron
+- 0.2 mm layers, 100% infill, flat with no supports.
+- Iron the same way as the other versions: cardboard inside the sock, baking paper on top, cotton setting with no steam, and press straight down for 10–15 s without sliding. Let it cool before you move it.
+
+Regenerate with `python make_names_only.py`.
