@@ -42,3 +42,11 @@ One STL per name in `stl_present_cutout/`, with a preview in `preview_present.pn
 - Ironing from the inside of the sock (turned inside out) keeps the letter edges sharpest.
 
 Regenerate with `python make_presents.py`.
+
+---
+
+# Cursive present version
+
+Same cut-out gift box as the version above, with the name in joined-up **Lobster** script (SIL Open Font License). The STLs are in `stl_present_cursive/` (also zipped as `present-badges-cursive-stl.zip`), with a preview in `preview_cursive.png`. Each badge is 78.6 × 39.6 × 1.2 mm and one solid piece. Print and iron them the same way as the version above.
+
+Regenerate with `python make_cursive.py`.
